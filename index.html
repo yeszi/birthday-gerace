@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERACE DAY</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="floating-balloons" id="floatingBalloons"></div>
+    <div class="portal"></div>
+    <div class="fireworks" id="fireworks"></div>
+    
+    <!-- Audio Element -->
+    <audio id="birthdayMusic" loop preload="auto">
+        <source src="images/ukulele ultah grace.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Happy 21th Day Lek</h1>
+            <div class="age-21">21</div>
+        </div>
+        
+        <div class="birthday-info">
+            <p>To : Sweatt Heart Bestie like a Hello Kitty mamenn a.k.a Gerace</p>
+            <p>Date: 18th Oct 2025</p>
+            <p>Age Now : 21 +</p>
+        </div>
+        
+        <div class="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">0</div>
+                <div>Hari</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">0</div>
+                <div>Jam</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">0</div>
+                <div>Menit</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">0</div>
+                <div>Detik</div>
+            </div>
+        </div>
+        
+        <div class="gift-section">
+            <div class="gift-box" id="giftBox">
+                <div class="box">
+                    <div class="ribbon ribbon-horizontal"></div>
+                    <div class="ribbon ribbon-vertical"></div>
+                </div>
+                <div class="lid">
+                    <div class="bow"></div>
+                </div>
+            </div>
+            <p class="click-instruction">Open The Box and Trying to dont crying Lek</p>
+        </div>
+        
+        <!-- MEMORY SCROLL DIPINDAH KE ATAS SEBELUM PESAN -->
+        <div class="memory-scroll" id="memoryScroll">
+            <div class="memory-track">
+                <div class="memory-item"><img src="images/1.jpeg" alt="Memory 1"></div>
+                <div class="memory-item"><img src="images/melet.jpg" alt="Memory 2"></div>
+                <div class="memory-item"><img src="images/2.jpeg" alt="Memory 3"></div>
+                <div class="memory-item"><img src="images/3.jpeg" alt="Memory 4"></div>
+                <div class="memory-item"><img src="images/5.jpeg" alt="Memory 5"></div>
+                <div class="memory-item"><img src="images/4.jpeg" alt="Memory 6"></div>
+                <div class="memory-item"><img src="images/6.jpeg" alt="Memory 7"></div>
+                <div class="memory-item"><img src="images/7.jpeg" alt="Memory 8"></div>
+                <div class="memory-item"><img src="images/9.jpeg" alt="Memory 9"></div>
+                <div class="memory-item"><img src="images/8.jpeg" alt="Memory 10"></div>
+                <div class="memory-item"><img src="images/11.jpeg" alt="Memory 11"></div>
+                <div class="memory-item"><img src="images/1.jpeg" alt="Memory 12"></div>
+                <div class="memory-item"><img src="images/0.jpeg" alt="Memory 13"></div>
+            </div>
+        </div>
+        
+        <div class="cake" id="birthdayCake">
+            <div class="cake-base"></div>
+            <div class="cake-top"></div>
+            <div class="candle"></div>
+            <div class="flame"></div>
+        </div>
+        
+        <!-- Pesan dengan efek ketik -->
+        <div class="message" id="birthdayMessage">
+            <!-- Pesan akan ditampilkan dengan efek ketik -->
+        </div>
+    </div>
+
+    <!-- Music Controls -->
+    <div class="music-controls">
+        <button class="music-toggle" id="musicToggle">
+            <span>🔇</span>
+            <span id="musicText">Putar Musik</span>
+        </button>
+        <div class="music-notice" id="musicNotice">
+            Klik tombol untuk memutar musik
+        </div>
+    </div>
+    
+    <div class="footer">
+        Made with ❤️ by <span>GRAYESI NAN COMEL CANTIK SEBATAM</span>
+    </div>
+
+    <script>
+        // Buat bintang-bintang
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Buat balon terbang di latar
+        function createFloatingBalloons() {
+            const balloonsContainer = document.getElementById('floatingBalloons');
+            const balloonCount = 8;
+            
+            for (let i = 0; i < balloonCount; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon-bg';
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                balloon.style.animationDuration = (15 + Math.random() * 10) + 's';
+                balloonsContainer.appendChild(balloon);
+            }
+        }
+        
+        // Hitung mundur ke ulang tahun
+        function updateCountdown() {
+            const birthday = new Date('October 18, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = birthday - now;
+            
+            if (timeLeft > 0) {
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            } else {
+                document.querySelector('.countdown').innerHTML = '<h2 style="font-size: 2.5rem;">Selamat Ulang Tahun!</h2>';
+            }
+        }
+        
+        // Update countdown setiap detik
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Kontrol Musik
+        const music = document.getElementById('birthdayMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicText = document.getElementById('musicText');
+        const musicNotice = document.getElementById('musicNotice');
+        
+        let isMusicPlaying = false;
+        
+        // Cek apakah file musik ada
+        function checkMusicFile() {
+            fetch('happy-birthday-254480.mp3')
+                .then(response => {
+                    if (response.ok) {
+                        console.log("File musik ditemukan");
+                        musicNotice.textContent = 'Musik siap diputar!';
+                    } else {
+                        console.log("File musik tidak ditemukan");
+                        musicNotice.textContent = 'File musik tidak ditemukan';
+                    }
+                })
+                .catch(error => {
+                    console.log("Error cek file musik:", error);
+                    musicNotice.textContent = 'Error memuat musik';
+                });
+        }
+        
+        // Fungsi untuk memutar musik
+        function playMusic() {
+            music.play().then(() => {
+                isMusicPlaying = true;
+                musicText.textContent = 'Jeda Musik';
+                musicToggle.innerHTML = '<span>🔊</span><span>Jeda Musik</span>';
+                musicNotice.textContent = 'Musik sedang diputar!';
+                console.log("Musik berhasil diputar!");
+            }).catch(error => {
+                console.log("Gagal memutar musik:", error);
+                musicNotice.textContent = 'Klik tombol untuk memutar musik';
+                musicToggle.style.background = 'rgba(255, 0, 0, 0.7)';
+                musicNotice.textContent = 'Klik lagi untuk memutar';
+            });
+        }
+        
+        // Fungsi untuk menjeda musik
+        function pauseMusic() {
+            music.pause();
+            isMusicPlaying = false;
+            musicText.textContent = 'Putar Musik';
+            musicToggle.innerHTML = '<span>🔇</span><span>Putar Musik</span>';
+            musicNotice.textContent = 'Musik dijeda';
+            musicToggle.style.background = 'rgba(255, 215, 0, 0.8)';
+        }
+        
+        // Event listener untuk tombol musik
+        musicToggle.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        });
+        
+        // Auto play musik setelah interaksi pertama
+        let hasInteracted = false;
+        
+        function handleFirstInteraction() {
+            if (!hasInteracted) {
+                hasInteracted = true;
+                console.log("Interaksi pertama terdeteksi");
+                
+                document.removeEventListener('click', handleFirstInteraction);
+                document.removeEventListener('keydown', handleFirstInteraction);
+                document.removeEventListener('touchstart', handleFirstInteraction);
+            }
+        }
+        
+        document.addEventListener('click', handleFirstInteraction);
+        document.addEventListener('keydown', handleFirstInteraction);
+        document.addEventListener('touchstart', handleFirstInteraction);
+        
+        const birthdayMessage = `
+            <h2>🎉 Happy Twenty One Years NgabberzKuh 🥳</h2>
+            <p>Selamat Ulang Tahun yaw ngab! Wishnya Gabanyaak Kok Semoga Ko Sehat Selalu, Panjang Umur Dan Murah Rezekinya.</p>
+            <p>Oh iya ga lupa juga semoga segala urusan duniawimu diperlancar Tuhan dan makin semangat kerjanya di lingkungan yang baru ini dengan rekan yang sejalan dan tidak membuatmu ovt yahh.</p>
+            <p>Semoga juga pertemanan kita sampai marnini marnono 💋, Panjang Umur buat keluarga kita Terutama Bou 👩🏻‍🍼 dan ga lupa juga Disertai Kesehatan.</p>
+            <p>Maaf cuma bisa ngasi inii, 🪄 SUKSES BUAT KITA SEMUA YAHHH......🎀🧸</p>
+            <div class="message-signature">
+                💌 Dengan Hormat,<br>
+                Dari Yesi Sobat NgaberzMu Di Batam Yang Pandai Ngoding 😜
+            </div>
+        `;
+        
+        document.getElementById('giftBox').addEventListener('click', function() {
+            this.classList.add('open');
+
+            setTimeout(() => {
+                document.getElementById('birthdayMessage').classList.add('show');
+                // TAMPILKAN LANGSUNG TANPA EFEK KETIK DULU UNTUK TEST
+                document.getElementById('birthdayMessage').innerHTML = birthdayMessage;
+            }, 800);
+ 
+            setTimeout(() => {
+                document.getElementById('birthdayCake').style.display = 'block';
+            }, 1500);
+
+            setTimeout(() => {
+                document.getElementById('memoryScroll').style.display = 'block';
+            }, 2000);
+            
+            createConfetti();
+            createFireworks();
+            
+            if (!isMusicPlaying) {
+                setTimeout(playMusic, 500);
+            }
+        });
+        
+        // Buat efek confetti
+        function createConfetti() {
+            const colors = ['#ff0', '#f0f', '#0ff', '#0f0', '#f00', '#00f', '#ff8a00', '#e52e71'];
+            const shapes = ['circle', 'square', 'triangle', 'rectangle'];
+            
+            for (let i = 0; i < 200; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                if (shape === 'circle') {
+                    confetti.style.borderRadius = '50%';
+                } else if (shape === 'triangle') {
+                    confetti.style.width = '0';
+                    confetti.style.height = '0';
+                    confetti.style.borderLeft = '8px solid transparent';
+                    confetti.style.borderRight = '8px solid transparent';
+                    confetti.style.borderBottom = `16px solid ${colors[Math.floor(Math.random() * colors.length)]}`;
+                    confetti.style.background = 'transparent';
+                } else if (shape === 'rectangle') {
+                    confetti.style.width = '10px';
+                    confetti.style.height = '20px';
+                }
+                
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.remove();
+                    }
+                }, 5000);
+            }
+        }
+        
+        // Buat efek kembang api
+        function createFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            const fireworkCount = 20;
+            
+            for (let i = 0; i < fireworkCount; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = Math.random() * 100 + 'vw';
+                    firework.style.top = Math.random() * 100 + 'vh';
+                    firework.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    fireworksContainer.appendChild(firework);
+                    
+                    firework.animate([
+                        { transform: 'scale(0)', opacity: 1 },
+                        { transform: 'scale(1)', opacity: 0 }
+                    ], {
+                        duration: 1000,
+                        easing: 'ease-out'
+                    });
+                    
+                    setTimeout(() => {
+                        if (firework.parentNode) {
+                            firework.remove();
+                        }
+                    }, 1000);
+                }, i * 300);
+            }
+        }
+        
+        // Efek hover pada countdown
+        const countdownItems = document.querySelectorAll('.countdown-item');
+        countdownItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-12px) scale(1.08)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Inisialisasi
+        createStars();
+        createFloatingBalloons();
+        
+        // Cek file musik saat halaman dimuat
+        window.addEventListener('load', function() {
+            checkMusicFile();
+            music.volume = 0.7;
+        });
+    </script>
+</body>
+</html>
